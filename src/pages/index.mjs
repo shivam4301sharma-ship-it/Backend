@@ -1,23 +1,16 @@
-import { dashboard, phone, faq } from '../parts.mjs';
+import { phone, faq } from '../parts.mjs';
+import demo from '../demo.mjs';
+import { avatar, heroArt, scene, shieldKid } from '../cartoons.mjs';
 import { presets } from '../data.mjs';
 
-const scene = `<svg class="scene" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fd0bb"/><stop offset="1" stop-color="#6dbda5"/></linearGradient>
-<linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3fa48b"/><stop offset="1" stop-color="#2a8d76"/></linearGradient>
-<linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0f7d6c"/><stop offset="1" stop-color="#07564a"/></linearGradient></defs>
-<path d="M0 190C160 90 300 100 470 170S800 80 980 130s300 60 460-30v360H0z" fill="#bfe6d8"/>
-<path d="M0 250c190-90 360-60 540-10s320-70 520-40 260 50 380 0v260H0z" fill="url(#h1)"/>
-<path d="M0 330c220-90 420-50 620-20s360-70 820-10v160H0z" fill="url(#h2)"/>
-<ellipse cx="250" cy="322" rx="150" ry="42" fill="#fff" opacity=".22"/><ellipse cx="250" cy="322" rx="150" ry="42" fill="none" stroke="#fff" stroke-width="3"/>
-<ellipse cx="800" cy="292" rx="165" ry="44" fill="#fff" opacity=".22"/><ellipse cx="800" cy="292" rx="165" ry="44" fill="none" stroke="#fff" stroke-width="3"/>
-<path d="M285 330c70 50 150 50 230 22s130-40 225-32" fill="none" stroke="#ffe9a8" stroke-width="22" stroke-linecap="round"/>
-<path d="M285 330c70 50 150 50 230 22s130-40 225-32" fill="none" stroke="#0d7566" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
-<g><path d="M190 236h110v88H190z" fill="#fff6df"/><path d="M262 236h38v88h-38z" fill="#ecd9ae"/><path d="M174 240l71-60 71 60z" fill="#e2694c"/><path d="M245 180l71 60h-50z" fill="#c4523a"/><path d="M212 276h28v48h-28z" fill="#0d7566"/><path d="M270 262h20v22h-20z" fill="#ffcf4a"/><path d="M206 190v-26h16v14z" fill="#c4523a"/></g>
-<g><path d="M700 214h200v82H700z" fill="#fff6df"/><path d="M850 214h50v82h-50z" fill="#ecd9ae"/><path d="M764 176h72v120h-72z" fill="#ffcf4a"/><path d="M816 176h20v120h-20z" fill="#e8b22e"/><path d="M754 180l46-34 46 34z" fill="#0d7566"/><circle cx="798" cy="200" r="12" fill="#fff"/><path d="M798 193v7l5 3" stroke="#10192b" stroke-width="2.500" fill="none"/><path d="M786 258h26v38h-26z" fill="#07564a"/><g fill="#3fa48b"><path d="M714 232h16v20h-16zM738 232h16v20h-16zM858 232h14v20h-14zM878 232h14v20h-14zM714 264h16v20h-16zM738 264h16v20h-16z"/></g><path d="M800 146v-34" stroke="#10192b" stroke-width="3"/><path d="M801 112l30 8-30 9z" fill="#e2694c"/></g>
-<g><ellipse cx="504" cy="362" rx="26" ry="6" fill="#07564a" opacity=".35"/><path d="M497 330l-8 30M509 330l8 29" stroke="#10192b" stroke-width="8" stroke-linecap="round"/><path d="M488 296q0-12 15-12t15 12v38h-30z" fill="#ffcf4a"/><rect x="476" y="292" width="17" height="32" rx="7" fill="#e2694c"/><path d="M512 300l14 16" stroke="#e8b22e" stroke-width="7" stroke-linecap="round"/><circle cx="504" cy="268" r="15" fill="#a9683f"/><path d="M488 268q-2-20 17-19 15 1 15 13-14 0-20-4-2 8-12 10z" fill="#2a1a14"/></g>
-<path d="M0 420c260-70 520-10 760-14s440-50 680 4v60H0z" fill="url(#h3)"/>
-<g fill="#0f7d6c"><path d="M80 330c-34 0-34-44-10-58 2-36 48-36 50 0 24 14 24 58-10 58z"/><path d="M600 300c-24 0-24-32-7-42 1-26 34-26 36 0 17 10 17 42-7 42z"/></g><path d="M95 380v-60M611 330v-36" stroke="#5a3b28" stroke-width="7"/>
-</svg>`;
+// What the guard section shows. Kept to what the app really does on each phone.
+const risks = [
+  { name: 'A stranger in a game', from: 'sky_runner22', text: 'add me on snap, dont tell ur parents ok', stamp: 'Checked on the phone', tier: 'urg', tag: 'Urgent', title: 'A stranger asked Aarav to keep a secret', body: 'You’re told right away, with the message, the reason and how to talk about it.', works: 'Android' },
+  { name: 'Bullying in a group chat', from: 'Class group', text: 'nobody wants u here lol', stamp: 'Checked on the phone', tier: 'rev', tag: 'Review', title: 'Mean comments in class group', body: 'It’s in your daily summary, with a short guide to help Aarav open up.', works: 'Android' },
+  { name: 'A social app you blocked', from: 'Social app', text: 'Tap to open', stamp: 'Blocked', tier: 'inf', tag: 'Blocked', title: 'The app and its website stay closed', body: 'Aarav sees why, and can ask you for access with a reason.', works: 'Android and iPhone' },
+  { name: 'An AI companion', from: 'AI companion', text: 'Stay and talk to me a bit longer?', stamp: 'Time’s up', tier: 'inf', tag: 'Limit', title: 'Today’s 30 minutes are used', body: 'You choose for each AI app: allow it, limit it or block it.', works: 'Android and iPhone' },
+  { name: 'Scrolling after bedtime', from: 'Video app', text: 'Up next: 24 new videos for you', stamp: 'Asleep until 07:00', tier: 'inf', tag: 'Bedtime', title: 'Apps are paused until morning', body: 'Phone calls still work, and emergency calls are never blocked.', works: 'Android and iPhone' },
+];
 
 const childPhone = phone('Child’s phone', `<div class="over" id="childview">
   <div class="clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.500V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
@@ -31,6 +24,7 @@ const parentPhone = phone('Parent’s phone', `<h3>Requests</h3><small id="pcoun
   <div class="card dim"><div class="row"><span><b>Meera</b> · Website</span><small>13:10</small></div><b>healthline.com</b><small>Dad allowed it for 1 day</small></div>`);
 
 export default (c) => ({
+  scripts: ['demo.js'],
   title: 'parental controls your child can see',
   desc: 'A parental control app for Android and iPhone. Set limits, see where your child is, and hear about real risks without reading every message.',
   body: `
@@ -38,17 +32,33 @@ export default (c) => ({
   ${scene}
   <div class="wrap">
     <div class="copy"><h1>Know they’re safe without reading every message</h1>
-      <p class="lead">${c.name} sets screen limits, shows where your child is and tells you when something looks wrong. Your child can always see what you see.</p>
-      <p><a class="btn" href="#join">Join the waitlist</a> <a class="btn ghost" href="#try">Try it below</a></p>
-      <p class="note">In development for Android 9+ and iOS 16+</p></div>
-    ${dashboard}
+      <p class="lead">${c.name} limits risky apps, shows where your child is and tells you when something looks wrong. Your child can always see what you see.</p>
+      <p><a class="btn" href="#join">Get 3 months free</a> <a class="btn ghost" href="#demo">Try the demo</a></p>
+      <p class="note">Join the waitlist now. Coming to Android 9+ and iOS 16+.</p></div>
+    <div class="art" role="img" aria-label="Cartoon of a smiling child behind a large shield while chat, video, AI and game apps bounce off it">${heroArt}
+      <p class="toast t1" aria-hidden="true"><b>Reached school</b>08:12</p><p class="toast t2" aria-hidden="true"><b>Social app blocked</b>Homework time</p></div>
   </div>
+  <button type="button" class="motion" id="motion" aria-pressed="false">Pause animation</button>
 </section>
+
+<section class="guard" id="guard"><div class="wrap">
+  <h2>What happens when something risky shows up</h2>
+  <p class="lead">Pick a situation and watch what your child’s phone does, and what reaches you.</p>
+  <div class="guardgrid">
+    <div class="risks" role="group" aria-label="Situations">${risks.map((r, i) => `<button type="button" aria-pressed="${!i}" data-risk='${JSON.stringify(r)}'>${r.name}</button>`).join('')}</div>
+    <div class="stage" id="stage"><div class="msg"><b id="gfrom">${risks[0].from}</b><span id="gtext">${risks[0].text}</span></div><strong class="stamp" id="gstamp">${risks[0].stamp}</strong>${shieldKid('g')}</div>
+    <div class="result"><div class="who">${avatar('mum')}What you get</div>
+      <div class="card" id="gcard" aria-live="polite"><em class="tier ${risks[0].tier}" id="gtag">${risks[0].tag}</em><h3 id="gtitle">${risks[0].title}</h3><p id="gbody">${risks[0].body}</p><p class="note">Works on <span id="gworks">${risks[0].works}</span></p></div></div>
+  </div>
+  <p class="note">Examples. No app can catch everything, so talking with your child still matters most.</p>
+</div></section>
+
+${demo}
 
 <section class="deep" id="try"><div class="wrap">
   <h2>“Can I have 30 more minutes?”</h2>
   <p class="lead">When time runs out, your child can ask, and you answer with one tap. Try both sides.</p>
-  <div class="duo"><div><p class="who">Your child’s phone</p>${childPhone}</div><div class="link" aria-hidden="true"></div><div><p class="who">Your phone</p>${parentPhone}</div></div>
+  <div class="duo"><div><p class="who">${avatar('kid')}Your child’s phone</p>${childPhone}</div><div class="link" aria-hidden="true"></div><div><p class="who">${avatar('mum')}Your phone</p>${parentPhone}</div></div>
   <p class="center"><span id="demostatus" role="status">Start by sending the request from your child’s phone.</span> <button type="button" class="text" id="reset" hidden>Start again</button></p>
 </div></section>
 
@@ -104,13 +114,13 @@ export default (c) => ({
 
 <section class="mint"><div class="wrap">
   <h2>Set up together in about 10 minutes</h2>
-  <ol class="steps"><li><h3>Add your child</h3><p>A first name or nickname, their birth month and an age setting.</p></li><li><h3>Scan the code</h3><p>Install the child app on their phone and scan the code on yours.</p></li><li><h3>Read it together</h3><p>Your child sees what will be monitored before anything is switched on.</p></li><li><h3>Tick off permissions</h3><p>A live checklist on both phones shows what is protected and what isn’t.</p></li></ol>
+  <ol class="steps"><li><h3>Add your child</h3><p>A first name or nickname, their birth month and an age setting.</p></li><li><h3>Scan the code</h3><p>Install the child app on their phone, then scan its code with yours.</p></li><li><h3>Read it together</h3><p>Your child sees what will be monitored before anything is switched on.</p></li><li><h3>Tick off permissions</h3><p>A live checklist on both phones shows what is protected and what isn’t.</p></li></ol>
 </div></section>
 
 <section><div class="wrap split">
-  <div><h2>Free for one child</h2><p class="lead">Limits, app approval, web filter and location cost nothing. Family adds AI, message and game safety for every child you have, for $59.99 a year.</p><p><a class="btn" href="pricing.html">Compare plans</a></p></div>
+  <div><h2>Free for your first 3 months</h2><p class="lead">Every feature, for all your children and all their devices. Take your time and see if it suits your family.</p><p><a class="btn" href="trial.html">How the trial works</a></p></div>
   ${faq([
-    ['Can my child just delete the app?', 'We make that hard on both Android and iPhone, using the locks each system provides. If the app is removed or loses a permission, the tamper shield on paid plans alerts you. No app can catch every workaround.'],
+    ['Can my child just delete the app?', 'We make that hard on both Android and iPhone, using the locks each system provides. If the app is removed or loses a permission, the tamper shield alerts you. No app can catch every workaround.'],
     ['Can I install it secretly?', 'No. The child app is always visible and explains what it does. We won’t build a hidden mode.'],
     ['Will it drain the battery?', 'Our target is under 5% of the battery a day, and we’ll test against that before launch.'],
     ['Does someone at your company read my child’s messages?', 'No. Messages are checked on the phone itself. Alerts are encrypted so that only parents’ devices can open them.'],

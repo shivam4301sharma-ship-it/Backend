@@ -12,6 +12,30 @@ all('#nav a').forEach((a) => a.addEventListener('click', () => {
   $('menu').setAttribute('aria-expanded', false);
 }));
 
+// Hero motion: a pause button, and nothing runs while it is off screen
+if ($('motion')) {
+  const hero = document.querySelector('.hero');
+  $('motion').addEventListener('click', (e) => {
+    const still = hero.classList.toggle('motionless');
+    e.currentTarget.setAttribute('aria-pressed', still);
+    e.currentTarget.textContent = still ? 'Play animation' : 'Pause animation';
+  });
+  const seen = new IntersectionObserver((entries) => entries.forEach((x) => x.target.classList.toggle('off', !x.isIntersecting)));
+  seen.observe(hero); seen.observe($('guard'));
+}
+
+// Guard section
+const risks = all('[data-risk]');
+risks.forEach((b) => b.addEventListener('click', () => {
+  const r = JSON.parse(b.dataset.risk);
+  press(risks, b);
+  ['from', 'text', 'stamp', 'title', 'body', 'works', 'tag'].forEach((k) => { $(`g${k}`).textContent = r[k]; });
+  $('gtag').className = `tier ${r.tier}`;
+  $('stage').classList.remove('play');
+  void $('stage').offsetWidth; // restart the animation
+  $('stage').classList.add('play');
+}));
+
 // Ask-for-time demo
 if ($('send')) {
   const opts = all('#askopts button');
@@ -64,13 +88,6 @@ tabs.forEach((t, i) => {
     pick(next); next.focus();
   });
 });
-
-// Yearly / monthly prices
-const bills = all('[data-bill]');
-bills.forEach((b) => b.addEventListener('click', () => {
-  press(bills, b);
-  all('.price [data-y]').forEach((el) => { el.textContent = el.dataset[b.dataset.bill]; });
-}));
 
 // Compatibility filter
 const filters = all('[data-filter]');

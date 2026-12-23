@@ -4,7 +4,7 @@ export default (c) => ({
   body: `${head('How can we help?', c.supportEmail ? `Write to <a href="mailto:${c.supportEmail}">${c.supportEmail}</a> and we’ll get back to you.` : 'The app isn’t out yet. Our support address will be on this page before the first families join.')}
 <section><div class="wrap split"><div><h2>Common questions</h2><p>More help will be inside the app, next to the thing you’re doing.</p></div>${faq([
   ['Which phones will it work on?', 'Your child’s phone needs Android 9 or later, or iOS 16 or later. The same goes for yours. <a href="compatibility.html">See what works on each</a>.'],
-  ['My child’s phone has no camera. Can I still pair it?', 'Yes. Type in the 6-digit code shown under the QR code.'],
+  ['My camera won’t scan the code. Can I still connect?', 'Yes. Type in the 6-digit code shown under the QR code on your child’s phone.'],
   ['What if my child’s phone is offline?', 'The rules keep working. You’ll see when the phone was last online, and changes arrive when it reconnects.'],
   ['My child has a phone and a tablet. Do they get double time?', 'No. Limits are shared across all of one child’s devices.'],
   ['A useful website is blocked. What can I do?', 'Allow it from your child’s request, or add it to their allow list. You can also report it so we can fix the category.'],

@@ -1,5 +1,5 @@
 import { waitlist } from './parts.mjs';
-const nav = [['features', 'Features'], ['compatibility', 'Android and iPhone'], ['privacy-promise', 'Privacy'], ['kids', 'For kids'], ['pricing', 'Pricing']];
+const nav = [['features', 'Features'], ['compatibility', 'Android and iPhone'], ['privacy-promise', 'Privacy'], ['kids', 'For kids'], ['trial', 'Free trial']];
 
 export default (c, p) => `<!doctype html>
 <html lang="en">
@@ -17,7 +17,7 @@ ${c.siteUrl ? `<link rel="canonical" href="${c.siteUrl}/${p.slug === 'index' ? '
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js" defer></script>${(p.scripts || []).map((s) => `<script src="assets/${s}" defer></script>`).join('')}
 </head>
 <body class="page-${p.slug}">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@ ${c.siteUrl ? `<link rel="canonical" href="${c.siteUrl}/${p.slug === 'index' ? '
     <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
       ${nav.map(([s, t]) => `<a href="${s}.html"${s === p.slug ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
-      <a class="btn small" href="${p.slug === 'index' ? '' : 'index.html'}#join">Join the waitlist</a>
+      <a class="btn small" href="${p.join === false ? 'index.html' : ''}#join">Get 3 months free</a>
     </nav>
   </div>
 </header>
@@ -37,7 +37,7 @@ ${p.join === false ? '' : waitlist(c)}
   <div class="wrap foot">
     <div><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32">${c.name}</a>
       <p>Parental controls your child can see and understand. In development for Android and iPhone.</p></div>
-    <nav aria-label="Product"><b>Product</b><a href="features.html">Features</a><a href="compatibility.html">Android and iPhone</a><a href="pricing.html">Pricing</a></nav>
+    <nav aria-label="Product"><b>Product</b><a href="features.html">Features</a><a href="compatibility.html">Android and iPhone</a><a href="trial.html">Free trial</a></nav>
     <nav aria-label="Trust"><b>Trust</b><a href="privacy-promise.html">Privacy promise</a><a href="kids.html">For kids and teens</a><a href="support.html">Support</a></nav>
     <nav aria-label="Legal"><b>Legal</b><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="support.html#misuse">Report misuse</a></nav>
   </div>
