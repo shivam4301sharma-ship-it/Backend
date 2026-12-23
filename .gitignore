@@ -1,5 +1,9 @@
+out/
+.next/
 dist/
 node_modules/
+next-env.d.ts
+*.tsbuildinfo
 .DS_Store
 .env*
 .netlify/
